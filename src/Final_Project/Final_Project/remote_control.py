@@ -1,18 +1,19 @@
 import rclpy as rp
 from rclpy.node import Node
 from std_msgs.msg import String
+from pynput import keyboard
+
+from Final_Project_msgs.srv import sensor_config
 
 import serial
 import time
-import keyboard
 
 
 class RemoteControll(Node):
 
     def __init__(self):
         super().__init__('arduino_remote_control')
-        # self.microwave_publisher = self.create_publisher(String, '/dist_data', 10)
-        self.led_publisher_ = self.create_subscription(String, '/led_control', self.timer_callback, 10)
+        self.srv = self.create_service(sensor_config, 'Led_control', self.check_keyboard_input)
         
         self.cmd = {'left_led_on' : "LH",
                     'left_led_off' : "LL",
@@ -25,7 +26,6 @@ class RemoteControll(Node):
         self.Rcmd_ = False
         self.warn_ = False
 
-
         self.declare_parameter('arduino_port', '/dev/ttyACM0')
         self.declare_parameter('baud_rate', 9600)
 
@@ -37,49 +37,74 @@ class RemoteControll(Node):
         self.get_logger().info("----아두이노 연결 성공----")
 
 
-    def timer_callback(self):
-        if keyboard.is_pressed('j'):
-            self.Lcmd_ = not self.Lcmd_
-            self.Rcmd_ = False
-            
-        elif keyboard.is_pressed('l'):
-            self.Rcmd_ = not self.Rcmd_
-            self.Lcmd_ = False
-
-        elif keyboard.is_pressed('k'):
-            self.warn_ = not self.warn_
-            self.Rcmd_ = False
-            self.Lcmd_ = False
-
-        
+    def control_callback(self):
         if self.Lcmd:
-            self.LED_ONOFF(self.cmd['left_led_on'])
+            self.led_onoff(self.cmd['left_led_on'])
             self.get_logger().info("Left LED ON")
 
         elif self.Rcmd_:
-            self.LED_ONOFF(self.cmd['right_led_on'])
+            self.led_onoff(self.cmd['right_led_on'])
             self.get_logger().info("Right LED ON")
 
         elif self.warn_:
-            self.LED_ONOFF(self.cmd['warnning'])
+            self.led_onoff(self.cmd['warnning'])
             self.get_logger().info("!!WARNNING!!")
         
         elif self.Lcmd == False:
-            self.LED_ONOFF(self.cmd['left_led_off'])
+            self.led_onoff(self.cmd['left_led_off'])
             self.get_logger().info("Left LED OFF")
 
         elif self.Rcmd_ == False:
-            self.LED_ONOFF(self.cmd['right_led_off'])
+            self.led_onoff(self.cmd['right_led_off'])
             self.get_logger().info("Right LED OFF")
 
         elif self.warn_ == False:
-            self.LED_ONOFF(self.cmd['safty'])
+            self.led_onoff(self.cmd['safty'])
             self.get_logger().info("It's Not Warnning")
 
 
-    def LED_ONOFF(self, cmd):
+    def led_onoff(self, cmd):
         led_cmd = cmd.encode()
         self.arduino.write(led_cmd)
+
+
+    def check_keyboard_input(self, request, response):
+        try:
+            # 좌측 LED (방향 지시등)
+            if request.cmd == 'j':
+                self.Lcmd_ = not self.Lcmd_
+                self.Rcmd_ = False
+            
+            # 우측 LED (방향 지시등)
+            elif request.cmd == 'l':
+                self.Rcmd_ = not self.Rcmd_
+                self.Lcmd_ = False
+
+            # 양측 LED (비상 깜빡이)
+            elif request.cmd == 'h':
+                self.warn_ = not self.warn_
+                self.Rcmd_ = False
+                self.Lcmd_ = False
+
+            # 모터 속도 증가
+            elif request.cmd == 'u':
+                pass
+            
+            # 모터 속도 감소
+            elif request.cmd == 'j':
+                pass
+
+            # 긴급정지
+            elif request.cmd == 'i':
+                pass
+
+            # 부저 울림 (경적)
+            elif request.cmd == 'k':
+                pass
+
+        except AttributeError:
+            pass
+
 
 
 def main(args=None):
@@ -94,5 +119,3 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()
-
-    

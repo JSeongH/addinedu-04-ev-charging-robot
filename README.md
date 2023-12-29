@@ -1,5 +1,6 @@
 # Final_Project
 
+<<<<<<< HEAD
 # 시나리오
 
 취지 : 로봇에 있는 기능들을 최대한 활용해 보자!
@@ -78,3 +79,7 @@
 
 # 시스템 구성도
 
+=======
+requirments
+ - pip install pynput (키보드 이벤트 처리를 위해 keyboard 라이브러리를 사용자 레벨에서 사용가능하게 해줌)
+>>>>>>> 10e0483 (remote_control)
