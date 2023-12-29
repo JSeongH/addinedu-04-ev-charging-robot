@@ -3,7 +3,7 @@ from setuptools import find_packages, setup
 import os
 import glob
 
-package_name = 'Final_Project'
+package_name = 'final_project'
 
 setup(
     name=package_name,
@@ -25,8 +25,8 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'remote_control = Final_Project.remote_control:main',
-            'keyboard_publisher = Final_Project.keyboard_publisher:main'
+            'remote_control = final_project.remote_control:main',
+            'keyboard_publisher = final_project.keyboard_publisher:main'
         ],
     },
 )

@@ -26,7 +26,7 @@ def generate_launch_description():
             ),
 
             Node(
-                package='Final_Project',
+                package='final_project',
                 executable='remote_control',
                 name='remote_control',
                 parameters=[param_dir],
@@ -34,7 +34,7 @@ def generate_launch_description():
             ),
 
             Node(
-                package='Final_Project',
+                package='final_project',
                 executable='keyboard_publisher',
                 name='keyboard_publisher',
                 parameters=[param_dir],

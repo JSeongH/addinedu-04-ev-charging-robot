@@ -3,7 +3,7 @@ from rclpy.node import Node
 from std_msgs.msg import String
 from pynput import keyboard
 
-from Final_Project_msgs.srv import sensor_config
+from final_project_msgs.srv import sensor_config
 
 import serial
 import time
