@@ -1,5 +1,0 @@
-#request
-string cmd
----
-#response
-string respond 
