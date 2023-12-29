@@ -31,6 +31,14 @@ def generate_launch_description():
                 name='remote_control',
                 parameters=[param_dir],
                 output='screen'
+            ),
+
+            Node(
+                package='Final_Project',
+                executable='keyboard_publisher',
+                name='keyboard_publisher',
+                parameters=[param_dir],
+                output='screen'
             )
         ]
     )

@@ -26,6 +26,7 @@ setup(
     entry_points={
         'console_scripts': [
             'remote_control = Final_Project.remote_control:main',
+            'keyboard_publisher = Final_Project.keyboard_publisher:main'
         ],
     },
 )

@@ -36,6 +36,9 @@ class RemoteControll(Node):
         time.sleep(3)
         self.get_logger().info("----아두이노 연결 성공----")
 
+        time_period = 0.1
+        self.time = self.create_timer(time_period, self.control_callback)
+
 
     def control_callback(self):
         if self.Lcmd:
