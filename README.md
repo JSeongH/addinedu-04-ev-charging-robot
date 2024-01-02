@@ -87,5 +87,9 @@
          <br>
 
 # 시스템 구성도
+![Screenshot from 2024-01-02 12-12-31](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/5e819e5d-22ba-4a80-9c3d-074d3d6d0fbd)
 
 ![Screenshot from 2024-01-02 10-35-01](https://github.com/addinedu-ros-3rd/ros-repo-2/assets/91608731/34e27c25-aaee-4f26-bf90-26cb6279da76)
+
+# 상태 전이도
+![Screenshot from 2024-01-02 11-55-38](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/a7e9913f-528c-4378-aa52-05dc94feb599)
