@@ -1,6 +1,15 @@
-# Final_Project
+# Final Project : 물류배달로봇
 
-<<<<<<< HEAD
+# 함께한 사람들
+
+ - 조성호(팀장) : ROS 원격 제어
+ - 강병철 : SLAM, Navigation
+ - 김창미 : 자율주행
+ - 김태헌 : SLAM, Navigation
+ - 박한규 : ROS 통신
+ - 박성준 : 자율주행
+<br>
+
 # 시나리오
 
 취지 : 로봇에 있는 기능들을 최대한 활용해 보자!
@@ -27,7 +36,7 @@
   3. 딜리버버리
 	  - 물품 최소 3가지 이상
 	  - 물품 보관소를 경유해 이용자가 주문한 물품을 배달
-
+<br>
 
 # 예외상황 발생시
 
@@ -41,7 +50,7 @@
 
   3. 특정 상황에서는 사용자가 직접 조종해야할 일이 생길 수 있음.
 	  - 원격으로 조종할 수 있는 방법을 생각해보자
-
+<br>
 
 # 역할배정
 
@@ -54,7 +63,7 @@
  - [ ] opencv를 ros2로 구현
  - [ ] Model Training
  - [ ] 사용자  GUI를 별도로 만들 것인가? (해당 부분은 프로젝트 진행하면서 판단해야 할 듯)
-
+<br>
 
 # 기능리스트
 
@@ -75,11 +84,12 @@
      2. 자율모드
         - 자율주행모드
             - 목적지(좌표값)이 입력되면 해당 위치까지 이동 (이동 중 객체 인식 및 장애물 조우시 회피기동 or 정지)
-         
+         <br>
 
 # 시스템 구성도
+![Screenshot from 2024-01-02 12-12-31](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/5e819e5d-22ba-4a80-9c3d-074d3d6d0fbd)
 
-=======
-requirments
- - pip install pynput (키보드 이벤트 처리를 위해 keyboard 라이브러리를 사용자 레벨에서 사용가능하게 해줌)
->>>>>>> 10e0483 (remote_control)
+![Screenshot from 2024-01-02 10-35-01](https://github.com/addinedu-ros-3rd/ros-repo-2/assets/91608731/34e27c25-aaee-4f26-bf90-26cb6279da76)
+
+# 상태 전이도
+![Screenshot from 2024-01-02 11-55-38](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/a7e9913f-528c-4378-aa52-05dc94feb599)
