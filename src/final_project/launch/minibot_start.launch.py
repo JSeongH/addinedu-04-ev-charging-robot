@@ -28,7 +28,7 @@ def generate_launch_description():
             Node(
                 package='final_project',
                 executable='remote_control',
-                name='remote_control',
+                name='arduino_remote_control',
                 parameters=[param_dir],
                 output='screen'
             ),

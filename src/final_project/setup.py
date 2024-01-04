@@ -25,7 +25,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'remote_control = final_project.remote_control:main',
+            'arduino_remote_control = final_project.remote_control:main',
             'keyboard_publisher = final_project.keyboard_publisher:main'
         ],
     },

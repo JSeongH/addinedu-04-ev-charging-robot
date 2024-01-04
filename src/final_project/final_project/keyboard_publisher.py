@@ -8,7 +8,7 @@ from pynput import keyboard
 class TeleopKeyboard(Node):
 
     def __init__(self):
-        super().__init__('teleop_keyboard')
+        super().__init__('keyboard_publisher')
         self.publisher_ = self.create_publisher(String, '/keyboard_input', 10)
 
     def on_press(self, key):
