@@ -3,7 +3,7 @@
 <package format="3">
   <name>final_project</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>Examples of minimal publisher/subscriber using rclpy</description>
   <maintainer email="sungho9807@gmail.com">jo</maintainer>
   <license>TODO: License declaration</license>
 
@@ -12,9 +12,8 @@
   <test_depend>ament_pep257</test_depend>
   <test_depend>python3-pytest</test_depend>
 
-  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rclpy</exec_depend>  
   <exec_depend>std_msgs</exec_depend>
-  <exec_depend>final_project_msgs</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>
