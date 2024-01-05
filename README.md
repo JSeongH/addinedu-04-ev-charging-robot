@@ -1,12 +1,17 @@
 # Final Project : 전기차를 충전해주는 로봇
 
 # 시스템 구성도
+![Screenshot from 2024-01-05 14-05-15](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/0cecf8db-ef07-402e-b9ed-c418bc174101)
 
 
 ![Screenshot from 2024-01-02 10-35-01](https://github.com/addinedu-ros-3rd/ros-repo-2/assets/91608731/34e27c25-aaee-4f26-bf90-26cb6279da76)
 
 # 상태 전이도
 ![Screenshot from 2024-01-02 11-55-38](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/a7e9913f-528c-4378-aa52-05dc94feb599)
+
+# USE CASE
+
+추후 작성
 
 # 함께한 사람들
 
