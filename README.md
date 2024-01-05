@@ -6,6 +6,11 @@
 
 ![Screenshot from 2024-01-02 10-35-01](https://github.com/addinedu-ros-3rd/ros-repo-2/assets/91608731/34e27c25-aaee-4f26-bf90-26cb6279da76)
 
+# 주차장 단면
+
+![Screenshot from 2024-01-05 16-06-16](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/62a4937d-d228-4260-ae1c-29c02478e419)
+
+
 # 상태 전이도
 ![Screenshot from 2024-01-02 11-55-38](https://github.com/Team-Delivevery-Final-Project/Final_Project/assets/91608731/a7e9913f-528c-4378-aa52-05dc94feb599)
 
