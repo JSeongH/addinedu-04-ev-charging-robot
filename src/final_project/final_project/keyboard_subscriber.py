@@ -32,7 +32,7 @@ class KeyboardSubscriber(Node):
         
         self.warn_count = 0
 
-        self.declare_parameter('arduino_port', '/dev/ttyUSB0')
+        self.declare_parameter('arduino_port', '/dev/ttyACM0')
         self.declare_parameter('baud_rate', 115200)
 
         arduino_port_ = self.get_parameter('arduino_port').value
@@ -44,7 +44,7 @@ class KeyboardSubscriber(Node):
 
     
     def keyboard_listener(self, msg):
-        # 이동
+        # 이동  
         if msg.data == 'w':
             self.get_logger().info('전진')
             self.command_to_arduino(self.move_cmd['front'])

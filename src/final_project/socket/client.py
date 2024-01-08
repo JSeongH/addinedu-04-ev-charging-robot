@@ -1,8 +1,8 @@
 import socket
 from _thread import *
 
-HOST_ = '172.28.16.1'
-PORT_ = 8000
+HOST_ = '127.0.1.1'
+PORT_ = 3306
 
 
 # 서버로부터 응답 받으면

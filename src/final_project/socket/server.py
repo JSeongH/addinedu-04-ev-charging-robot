@@ -8,7 +8,7 @@ client_sockets = []
 client_sockets_lock = threading.Lock()  
 
 HOST_ = socket.gethostbyname(socket.gethostname())
-PORT_ = 8000
+PORT_ = 3306
 
 
 # 새로운 클라이언트가 추가될 때마다 새로운 쓰레드 할당
