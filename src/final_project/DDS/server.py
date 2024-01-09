@@ -7,7 +7,9 @@ client_sockets = []
 # Lock 객체 생성 (스레드간 동기화 보장)
 client_sockets_lock = threading.Lock()  
 
+# local 에서만 접속 가능하게 됌.
 HOST_ = socket.gethostbyname(socket.gethostname())
+# HOST_ = '192.168.0.7'
 PORT_ = 3306
 
 

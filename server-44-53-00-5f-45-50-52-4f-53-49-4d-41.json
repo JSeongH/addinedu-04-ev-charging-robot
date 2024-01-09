@@ -1,0 +1,79 @@
+{
+    "participants": {
+        "44.53.01.5f.45.50.52.4f.53.49.4d.41": {
+            "ack_status": {
+                "44.53.00.5f.45.50.52.4f.53.49.4d.41": true,
+                "44.53.01.5f.45.50.52.4f.53.49.4d.41": true
+            },
+            "change": {
+                "instance_handle": "44.53.1.5f.45.50.52.4f.53.49.4d.41.0.0.1.c1",
+                "isRead": false,
+                "kind": 0,
+                "reception_timestamp": "0.0",
+                "related_sample_identity": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.1.0.c2|1",
+                "sample_identity": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.1.0.c2|1",
+                "sequence_number": "2",
+                "serialized_payload": {
+                    "data": "AAMAABUABAACAwAAFgAEAAEPAABQABAARFMBX0VQUk9TSU1BAAABwTIAGAABAAAAcC4AAAAAAAAAAAAAAAAAAH8AAAExABgAAQAAAPccAAAAAAAAAAAAAAAAAADAqAAHMQAYABAAAAD3HAAAVZaFAAAAAAAAAAAAAAAAAAIACAAUAAAAAAAAAFgABAA/DDAMYgAoACEAAABlUHJvc2ltYSBEZWZhdWx0IFNlcnZlciBudW1iZXIgMQAAAABZAJAAAwAAABUAAABQSURfUEVSU0lTVEVOQ0VfR1VJRAAAAAAtAAAAMDEuMGYuOTYuODUuYzEuYWEuMmUuYzkuMDEuMDAuMDAuMDB8MC4wLjEuYzEAAAAAEQAAAFBBUlRJQ0lQQU5UX1RZUEUAAAAABwAAAFNFUlZFUgAACwAAAERTX1ZFUlNJT04AAAQAAAAyLjAAAQAAAA==",
+                    "encapsulation": 3,
+                    "length": 340
+                },
+                "source_timestamp": "1704769717.454837204",
+                "writer_GUID": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.1.0.c2"
+            },
+            "is_client": false,
+            "is_local": true,
+            "metatraffic_locators": "{UNICAST:[UDPv4:[127.0.0.1]:11888]}"
+        }
+    },
+    "readers": {
+        "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.74": {
+            "ack_status": {
+                "44.53.00.5f.45.50.52.4f.53.49.4d.41": true,
+                "44.53.01.5f.45.50.52.4f.53.49.4d.41": true
+            },
+            "change": {
+                "instance_handle": "44.53.1.5f.45.50.52.4f.53.49.4d.41.0.3.0.74",
+                "isRead": false,
+                "kind": 0,
+                "reception_timestamp": "0.0",
+                "related_sample_identity": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.74|0",
+                "sample_identity": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.74|0",
+                "sequence_number": "0",
+                "serialized_payload": {
+                    "data": "",
+                    "encapsulation": 0,
+                    "length": 0
+                },
+                "source_timestamp": "0.0",
+                "writer_GUID": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.74"
+            },
+            "topic": "eprosima_server_virtual_topic"
+        }
+    },
+    "writers": {
+        "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.73": {
+            "ack_status": {
+                "44.53.00.5f.45.50.52.4f.53.49.4d.41": true,
+                "44.53.01.5f.45.50.52.4f.53.49.4d.41": true
+            },
+            "change": {
+                "instance_handle": "44.53.1.5f.45.50.52.4f.53.49.4d.41.0.3.0.73",
+                "isRead": false,
+                "kind": 0,
+                "reception_timestamp": "0.0",
+                "related_sample_identity": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.73|0",
+                "sample_identity": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.73|0",
+                "sequence_number": "0",
+                "serialized_payload": {
+                    "data": "",
+                    "encapsulation": 0,
+                    "length": 0
+                },
+                "source_timestamp": "0.0",
+                "writer_GUID": "44.53.01.5f.45.50.52.4f.53.49.4d.41|0.3.0.73"
+            },
+            "topic": "eprosima_server_virtual_topic"
+        }
+    }
+}
