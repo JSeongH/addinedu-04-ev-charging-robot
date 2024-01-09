@@ -1,0 +1,31 @@
+auto_control
+
+- 커밋 메시지 규칙
+	Add: (내용) (첫 파일 업로드)
+	Fix: (내용) (버그 수정 시)
+	Update: (내용) (기능 추가 시)
+	Delete:	(내용) (파일 삭제 시)
+
+- 브랜치 삭제
+	git push origin --delete auto_control
+
+- 브랜치 생성 및 전환
+	git checkout -b auto_control
+	
+- 브랜치 전환
+	git checkout auto_control
+	
+- 로컬 브랜치 확인
+	git branch
+
+- 로컬 폴더 또는 파일 삭제
+	1. 파일 및 폴더를 로컬에서 삭제
+		git rm -r arduino_sensor_remote_controll diagram README.md search_maze.ipynb src
+	2. 변경 내용을 스테이징
+		git add .
+	3. 커밋
+		git commit -m "Delete: remove unnecessary files and folders"
+	4. 변경된 내용을 원격 브랜치로 푸시
+		git push origin auto_control
+		
+
