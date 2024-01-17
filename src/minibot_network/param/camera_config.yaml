@@ -1,0 +1,4 @@
+client:
+  ros__parameters:
+    width: 480
+    length: 320

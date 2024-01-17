@@ -1,7 +1,13 @@
+import cv2
+import numpy as np
+import threading
 import rclpy
 import socket
 from rclpy.node import Node
 from std_msgs.msg import String
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+
 
 class MyClient(Node):
 
@@ -14,6 +20,17 @@ class MyClient(Node):
         self.create_subscription(String, 'server_response', self.recv_data, 10)
         self.publisher_ = self.create_publisher(String, 'client_input', 10)
 
+        self.publisher = self.create_publisher(Image, 'video_cam', 10)
+        self.bridge = CvBridge()
+        self.cap = cv2.VideoCapture(0) 
+
+
+        # 쓰레드 시작
+        self.camera_thread = threading.Thread(target=self.camera_callback)
+        self.camera_thread.daemon = True
+        self.camera_thread.start()
+
+
     def connect_to_server(self):
         try:
             self.client_socket.connect(self.server_address)
@@ -24,9 +41,11 @@ class MyClient(Node):
             rclpy.shutdown()
             exit(1)
 
+
     def recv_data(self, msg):
         response = msg.data
         self.get_logger().info(f'Server response: {response}')
+
 
     def run(self):
         while True:
@@ -37,6 +56,17 @@ class MyClient(Node):
                 exit(0)
             self.client_socket.send(message.encode())
             self.get_logger().info(f'Sent message to server: {message}')
+
+
+    def camera_callback(self):
+        while rclpy.ok():
+            ret, frame = self.cap.read()
+
+            if ret:
+                fra = self.bridge.cv2_to_imgmsg(frame)
+                self.publisher.publish(fra)
+                # cv2.imshow('video', frame)
+                cv2.waitKey(1)
 
 
 def main(args=None):
