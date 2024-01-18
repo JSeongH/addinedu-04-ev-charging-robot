@@ -3,8 +3,8 @@ import socket
 import threading
 from rclpy.node import Node
 from std_msgs.msg import String 
-# from sensor_msgs.msg import 
-from sensor_msgs.msg import CompressedImage
+from sensor_msgs.msg import Image
+# from sensor_msgs.msg import CompressedImage
 from cv_bridge import CvBridge
 from rclpy.qos import QoSProfile
 import cv2
@@ -27,9 +27,10 @@ class CamSubscriber(Node):
         try:
             qos = QoSProfile(depth=10)
             self.image_sub = self.create_subscription(
-                CompressedImage, 
-                # '/video_cam', 
-                '/image_raw/compressed',
+                Image, 
+                '/video_cam',
+                # CompressedImage, 
+                # '/image_raw/compressed',
                 self.image_callback,
                 qos)
             self.image = np.empty(shape=[1])
@@ -39,14 +40,14 @@ class CamSubscriber(Node):
 
     
     def image_callback(self, msg):
-        # self.get_logger().info(f"받은 이미지의 인코딩: {data.encode}")
+        # self.get_logger().info(f"받은 이미지의 인코딩: {msg}")
         try:
             # ROS 이미지 메시지를 OpenCV 이미지로 변환
             # cv_image = self.bridge.imgmsg_to_cv2(data, '8UC3')
 
             arr = np.frombuffer(msg.data, np.uint8)  # 수신 받은 데이터를 numpy 배열로 변환.
             img = cv2.imdecode(arr, cv2.IMREAD_COLOR) 
-
+        
 
             # 처리된 이미지를 표시 (옵션)
             cv2.imshow("Processed Image", img)

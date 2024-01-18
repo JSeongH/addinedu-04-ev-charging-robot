@@ -11,6 +11,7 @@ setup.py
 minibot_network/__init__.py
 minibot_network/client.py
 minibot_network/server.py
+minibot_network/video.py
 resource/minibot_network
 test/test_copyright.py
 test/test_flake8.py

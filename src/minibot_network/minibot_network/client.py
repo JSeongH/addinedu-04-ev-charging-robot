@@ -12,7 +12,7 @@ from cv_bridge import CvBridge
 class MyClient(Node):
 
     def __init__(self):
-        super().__init__('my_client')
+        super().__init__('minibot1')
         self.client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self.server_address = ('192.168.1.7', 3306)
         self.connect_to_server()
@@ -63,9 +63,9 @@ class MyClient(Node):
             ret, frame = self.cap.read()
 
             if ret:
-                fra = self.bridge.cv2_to_imgmsg(frame)
-                self.publisher.publish(fra)
-                # cv2.imshow('video', frame)
+                img = self.bridge.cv2_to_imgmsg(frame, 'bgr8')
+                # self.publisher.publish(img)
+                cv2.imshow('video', frame)
                 cv2.waitKey(1)
 
 
