@@ -1,4 +1,5 @@
 import cv2
+import numpy as np
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
@@ -13,7 +14,7 @@ class MyClient(Node):
 
         self.qos_profile_ = QoSProfile(
                         depth=10,
-                        reliability=ReliabilityPolicy.RELIABLE,
+                        reliability=ReliabilityPolicy.BEST_EFFORT,
                         history=HistoryPolicy.KEEP_LAST,
                         deadline=Duration(seconds=0, nanoseconds=100000000),  # 예: 100ms의 데드라인
                         )
@@ -28,20 +29,29 @@ class MyClient(Node):
 
         self.width = self.get_parameter('width').value
         self.length = self.get_parameter('length').value
+        
+        ## 0~100에서 90의 이미지 품질로 설정 (default = 95)
+        self.encode_param = [int(cv2.IMWRITE_JPEG_QUALITY), 90]
 
-        self.time_preiod_ = 0.01
-        self.timer = self.create_timer(self.time_preiod_, self.camera_callback)
+        # self.time_preiod_ = 0.01
+        # self.timer = self.create_timer(self.time_preiod_, self.camera_callback)
 
+        self.camera_callback()
 
     def camera_callback(self):
-        ret, frame = self.cap_.read()
-        
-        frame = cv2.resize(frame, (self.width, self.length))
+        while True:
+            ret, frame = self.cap_.read()
 
-        if ret:
-            frame = cv2.resize(frame, (self.width, self.length))
-            image = self.bridge_.cv2_to_imgmsg(frame, 'bgr8')
-            self.image_publisher_.publish(image)
+            if ret:
+                frame = cv2.resize(frame, (self.width, self.length))
+                image = self.bridge_.cv2_to_imgmsg(frame, 'bgr8')
+                self.image_publisher_.publish(image)
+
+                # _, frame = cv2.imencode('.jpg', frame, self.encode_param)
+
+                # data = np.array(frame)
+                # stringData = data.tostring()
+            
 
 
 def main(args=None):
