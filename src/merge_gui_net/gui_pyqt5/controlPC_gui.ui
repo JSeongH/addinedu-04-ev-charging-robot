@@ -481,7 +481,7 @@ color: rgb(249, 240, 107);</string>
       </property>
      </widget>
     </widget>
-    <widget class="QLabel" name="minbot1_display">
+    <widget class="QLabel" name="minibot1_display">
      <property name="geometry">
       <rect>
        <x>10</x>
@@ -504,7 +504,7 @@ color: rgb(249, 240, 107);</string>
       <set>Qt::AlignCenter</set>
      </property>
     </widget>
-    <widget class="QLabel" name="minbot2_display">
+    <widget class="QLabel" name="minibot2_display">
      <property name="geometry">
       <rect>
        <x>10</x>
@@ -527,7 +527,7 @@ color: rgb(249, 240, 107);</string>
       <set>Qt::AlignCenter</set>
      </property>
     </widget>
-    <widget class="QLabel" name="minbot3_display">
+    <widget class="QLabel" name="minibot3_display">
      <property name="geometry">
       <rect>
        <x>10</x>
